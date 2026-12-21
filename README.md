@@ -6,6 +6,10 @@ In this synthetic equity research case, a wire reports that a major customer is 
 
 The research desk has two problems. It needs to establish whether the customer relationship continues and explain why its assessment changed twelve minutes after the headline.
 
+**The conclusion** — The subsidiary renewed at the same committed volume, effective 1 January 2027. The desk could set aside the customer-exit concern. The replay cannot tell us how much of the stock move the headline caused or how likely a future cut is.
+
+[Explore the design](#explore-the-design) · [Review the evidence](docs/technical-design.md) · [Inspect the interfaces](docs/mosaic-interfaces.md)
+
 ## What the desk knew on 29 October 2026
 
 | Eastern time | Evidence available to the desk | Research assessment |
@@ -20,12 +24,44 @@ The research desk has two problems. It needs to establish whether the customer r
 
 The earlier Snowflake Cortex demonstration established why the subsidiary’s agreement mattered to the parent company’s relationship. The Databricks experiment kept those business facts fixed and changed when the desk could use the filing.
 
+### Artifact 1 — What changed in twelve minutes?
+
+```mermaid
+---
+title: "Artifact 1 — What changed in twelve minutes?"
+---
+%%{init: {"themeVariables":{"fontSize":"15px"},"flowchart":{"nodeSpacing":16,"rankSpacing":20,"padding":6,"diagramPadding":4,"subGraphTitleMargin":{"top":2,"bottom":2}}}}%%
+flowchart TB
+    subgraph EARLY["① 29 OCT 2026 · 4:40 PM ET"]
+        direction LR
+        NEWS["<b>Exit headline</b>"] --> FIRST["Three records"] --> OPEN["<b>Open review</b>"]
+    end
+    subgraph LATE["② 29 OCT 2026 · 4:52 PM ET"]
+        direction LR
+        FILING["<b>Renewal arrives</b>"] --> FOUR["Four records"] --> COVER["<b>Group covered</b>"]
+    end
+    subgraph CHECK["③ REPLAY OF 4:40 PM ET"]
+        direction LR
+        REWIND["Use original cutoff"] --> MATCH["<b>Same review</b><br/>Same citations"]
+    end
+    EARLY == "add filing" ==> LATE
+    LATE -- "recheck history" --> CHECK
+```
+
+**Legend.** The thick arrow marks the new evidence. The last frame shows a verification step after the update.
+
+**Explanation.** The desk learned about an existing agreement twelve minutes after the headline. The contract terms and reported Q3 2026 revenue stayed fixed throughout the replay.
+
+## What I built on Databricks
+
 1. **Reconstruct the evidence.** Check both public availability and desk receipt against each cutoff.
 2. **Assess the exposure.** Run deterministic Python in a serverless Databricks job. Preserve each finding and its supporting records.
 3. **Verify the history.** Write two linked assessments to a Delta table governed by Unity Catalog. Read them back and compare the full report with the local reference.
 4. **Review the explanation.** Give models on Databricks Mosaic AI the verified findings. Check the resulting drafts separately so a wording error cannot change an assessment.
 
-The live job matched the local report, including four control scenarios. The renewal became the fourth supporting record at 4:52 p.m. Repeating that cutoff produced no third assessment within the run.
+## Verified on 20 December 2026
+
+The live job matched the local report. One customer case ran at two cutoffs. Four controls, including that case, used the complete evidence set. The renewal became the fourth supporting record at 4:52 p.m. Repeating that cutoff produced no third assessment within the run.
 
 ## What would change the investment thesis?
 
@@ -50,3 +86,18 @@ A third model completed both briefs with a larger output allowance. Its revised 
 A factory shutdown could affect several listed companies differently. A manufacturer with a qualified backup supplier may face a different outlook from one that depends on the closed plant. The same replay pattern could test the evidence behind each forecast revision.
 
 Measuring a stock’s reaction requires a separate study of prices, benchmarks and competing news. This experiment used fictional events and measured no market returns. The portfolio manager retains the trading decision.
+
+## Explore the design
+
+| Read | Question it answers |
+| --- | --- |
+| [Architecture](docs/architecture.md) | Where do the replay and model calls run? |
+| [Agentic workflow](docs/agentic-workflow.md) | Which decisions belong to code, a model and the portfolio manager? |
+| [Schema design](docs/data-model.md) | How can two different findings both be defensible? |
+| [Design contracts](docs/design-contracts.md) | What prevents a late filing from changing the earlier answer? |
+| [Mosaic AI interfaces](docs/mosaic-interfaces.md) | What do SQL, YAML and Python contribute? |
+| [Technical review](docs/technical-design.md) | What passed, what failed and what remains untested? |
+
+The [technology inventory](docs/mosaic-interfaces.md#languages-and-tools) maps Python, Spark SQL, Delta Lake, Unity Catalog, Lakeflow Jobs and Mosaic AI Model Serving to the work each performed.
+
+Independent synthetic proof of concept. I designed the replay, implemented the Databricks integration and reviewed the results with AI assistance. This public companion shares the design and selected examples. The implementation and run records remain private. All companies, contracts and market events in the scenario are fictional.
