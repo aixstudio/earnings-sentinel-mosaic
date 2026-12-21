@@ -1,5 +1,7 @@
 # Architecture — Reconstructing the desk’s view
 
+**Joseph Shi · designed and implemented · reviewed December 20, 2026.**
+
 **Which facts could the analyst defend at 4:40 p.m. Eastern on 29 October 2026?** A database holding the latest contracts would answer with the renewal. A desk replay has to exclude it for twelve more minutes.
 
 The Snowflake Cortex study established how a subsidiary’s agreement can cover a customer group. Databricks picked up the next question by adding publication and receipt times. The two studies ran separately. The Databricks job needed no live connection to Snowflake.

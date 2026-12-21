@@ -1,5 +1,7 @@
 # Mosaic AI interfaces — From stored findings to a draft
 
+**Joseph Shi · public companion prepared December 20, 2026.**
+
 **Which interface owns each part of the replay?** These small examples illustrate a job boundary, a read-only view, a time calculation and a model request. The names are illustrative. The private notebook, deployment files and prompts are omitted.
 
 ## YAML for the job boundary

@@ -1,5 +1,7 @@
 # Schema design — What the desk could know
 
+**Joseph Shi · schema and temporal modeling · reviewed December 20, 2026.**
+
 **A contract can be signed, public and still missing from the desk.** The model keeps those events separate. All dates below describe the synthetic case. Times are Eastern.
 
 | Event | When | Question answered |

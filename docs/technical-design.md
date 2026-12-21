@@ -1,5 +1,7 @@
 # Technical review — What the replay proved
 
+**Joseph Shi · architecture, implementation and validation · reviewed December 20, 2026.**
+
 **A late receipt changed the desk’s assessment while the earlier review remained reproducible.** This is a result from a synthetic engineering exercise. The simulated price move supplies context only.
 
 ## Two milestones

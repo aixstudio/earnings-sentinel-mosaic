@@ -1,5 +1,7 @@
 # Design contracts — What survives each handoff
 
+**Joseph Shi · architecture contracts · reviewed December 20, 2026.**
+
 **Could an analyst defend both versions of the same research call?** The answer depends on which sources the desk held at each cutoff and whether the original citations survive a later update.
 
 ## Contracts exercised on 20 December 2026

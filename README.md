@@ -8,6 +8,8 @@ The research desk has two problems. It needs to establish whether the customer r
 
 **The conclusion** — The subsidiary renewed at the same committed volume, effective 1 January 2027. The desk could set aside the customer-exit concern. The replay cannot tell us how much of the stock move the headline caused or how likely a future cut is.
 
+**Joseph Shi — Principal Architect, Agentic AI & Data Platform.** Independent synthetic proof of concept. Databricks replay and Mosaic AI evaluation verified December 20, 2026.
+
 [Explore the design](#explore-the-design) · [Review the evidence](docs/technical-design.md) · [Inspect the interfaces](docs/mosaic-interfaces.md)
 
 ## What the desk knew on 29 October 2026
@@ -100,4 +102,6 @@ Measuring a stock’s reaction requires a separate study of prices, benchmarks a
 
 The [technology inventory](docs/mosaic-interfaces.md#languages-and-tools) maps Python, Spark SQL, Delta Lake, Unity Catalog, Lakeflow Jobs and Mosaic AI Model Serving to the work each performed.
 
-Independent synthetic proof of concept. I designed the replay, implemented the Databricks integration and reviewed the results with AI assistance. This public companion shares the design and selected examples. The implementation and run records remain private. All companies, contracts and market events in the scenario are fictional.
+**Joseph Shi** — [aixstudio](https://github.com/aixstudio) — designed the architecture, implemented the Databricks replay and validated the results. AI coding assistants supported development and editorial work.
+
+This independent project shares the design and selected examples. The implementation and run records remain private. All scenario companies, contracts and market events are fictional. No Databricks endorsement or client deployment is implied.

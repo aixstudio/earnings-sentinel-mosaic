@@ -1,5 +1,7 @@
 # Agentic workflow — Who can change the finding?
 
+**Joseph Shi · Mosaic AI integration and evaluation · verified December 20, 2026.**
+
 **The research desk needed an explanation of a reversal.** At 4:40 p.m. Eastern on 29 October 2026 it had a reason to worry. At 4:52 p.m. it had evidence of continuity. Which part of that work benefits from a language model?
 
 In the earlier Cortex study, an agent coordinated structured research and document search. In this Databricks replay, the question, evidence and cutoffs were known in advance. A single Python job handled that sequence. Mosaic AI drafted explanations afterward. No autonomous agent selected tools or changed the finding in this run.
